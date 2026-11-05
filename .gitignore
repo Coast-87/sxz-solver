@@ -1,0 +1,37 @@
+# 构建产物
+build/
+dist/
+*.dmg
+
+# 编译出来的测试 / 工具二进制（源码都在 tools/*/ 与 tools/*.swift）
+tools/align-test
+tools/qtest-run
+tools/barktest-run
+tools/llmtest-run
+tools/winshot
+tools/pushonce
+
+# 用户数据：整卷、答案、日志、接口抓包（含登录凭据）
+data/
+*.jsonl
+logs/
+paper.json
+answers.json
+history.log
+api-trace-*
+
+# 本地备份
+sxz-data-backup-*/
+sxz-paper-archive-*/
+sxz-config-backup-*/
+
+# 内部设计文档（含第三方客户端接口细节，不随仓库分发）
+DESIGN.md
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.xcuserstate
