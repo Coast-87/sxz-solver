@@ -54,6 +54,10 @@ func check(_ ok: Bool, _ name: String, _ detail: String = "") {
 }
 
 print("== 屏幕题面解析（真实页面文本）==")
+// 读屏上限回归：客户端 1.26.1110.0 起答题页逐题累积已访问文本（约 600–700 字符/题），
+// 20000 会在约第 30 题后把当前题截掉 → 静默停推（2026-11-14 实证）。上限不得低于 200000。
+check(Parser.extractPageTextJS.contains("slice(0, 200000)"), "读屏上限 200000", "实际：\(Parser.extractPageTextJS)")
+check(!Parser.extractPageTextJS.contains("slice(0, 20000)"), "读屏上限无旧值 20000 残留")
 var parsed: [ScreenQuestion] = []
 for c in cases {
     guard let q = Parser.parseScreenQuestion(c.text) else {

@@ -7,8 +7,12 @@ enum Parser {
     // MARK: - 屏幕当前题
 
     /// 从答题页取整页文本（innerText 是唯一能稳定看到题目的通道）
+    /// 上限 200000：客户端 1.26.1110.0 起答题页会保留已访问题目的文字（逐题累积约 600–700 字符），
+    /// 20000 会在约第 30 题后被截断，当前题落在截断线之外 → 解析到的「最后一个进度行」停在旧题 → 静默停推。
+    /// 60 题累计约 5 万字符，200000 留足余量，仅防失控页面。取「最后一个进度行」的解析逻辑保持不变
+    /// （不能改成最大题号：答题卡往回跳题时会误判，见 2026-11-14 复盘）。
     static let extractPageTextJS = """
-    (() => { try { return (document.body && document.body.innerText || '').slice(0, 20000); } catch (e) { return ''; } })()
+    (() => { try { return (document.body && document.body.innerText || '').slice(0, 200000); } catch (e) { return ''; } })()
     """
 
     private static let pageEnd = try! NSRegularExpression(pattern: "^(上一题|下一题|存疑|标记|交卷|收起|展开)$")
